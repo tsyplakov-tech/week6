@@ -30,13 +30,12 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
           APP_PORT: ${{ vars.APP_PORT || '3006' }}
           APP_URL: ${{ vars.APP_URL }}
         run: |
           set -euo pipefail
           : "${SSH_HOST:?Set SSH_HOST}" "${SSH_USER:?Set SSH_USER}"
-          : "${SSH_PRIVATE_KEY:?Set SSH_PRIVATE_KEY}" "${SSH_KNOWN_HOSTS:?Set SSH_KNOWN_HOSTS}"
+          : "${SSH_PRIVATE_KEY:?Set SSH_PRIVATE_KEY}"
           [[ "$APP_URL" =~ ^https://[a-zA-Z0-9.-]+/$ ]]
           [[ "$APP_PORT" =~ ^[1-9][0-9]{0,4}$ ]] && (( APP_PORT <= 65535 )) || exit 1
           [[ "$SSH_PORT" =~ ^[1-9][0-9]{0,4}$ ]] && (( SSH_PORT <= 65535 )) || exit 1
@@ -45,8 +44,12 @@ jobs:
           ssh_dir=$(mktemp -d)
           trap 'rm -rf -- "$ssh_dir"' EXIT
           printf '%s\n' "$SSH_PRIVATE_KEY" > "$ssh_dir/key"
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
-          ssh_options=(-i "$ssh_dir/key" -p "$SSH_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$ssh_dir/known_hosts")
+          ssh_options=(
+            -i "$ssh_dir/key" -p "$SSH_PORT"
+            -o BatchMode=yes -o IdentitiesOnly=yes
+            -o StrictHostKeyChecking=no
+            -o UserKnownHostsFile=/dev/null -o GlobalKnownHostsFile=/dev/null
+          )
           target="$SSH_USER@$SSH_HOST"
           image="week6:$GITHUB_SHA"
 

@@ -27,7 +27,7 @@ npm start
 
 Workflow запускается на Linux-раннере с меткой `self-hosted` после push в `master` или вручную для этой ветки. На раннере нужны Docker, OpenSSH, gzip и curl. На сервере нужны Bash, Docker, gzip и curl. SSH-пользователь должен иметь доступ к Docker.
 
-В настройках репозитория в **Secrets and variables → Actions** задайте secrets `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY` и `SSH_KNOWN_HOSTS` с проверенным ключом сервера. Secret `SSH_PORT` по умолчанию равен 22.
+В настройках репозитория в **Secrets and variables → Actions** задайте secrets `SSH_HOST`, `SSH_USER` и `SSH_PRIVATE_KEY`. Secret `SSH_PORT` по умолчанию равен 22. Проверка ключа SSH-сервера отключена.
 
 Укажите публичный корневой URL со слэшем в repository variable `APP_URL`. Направьте DNS этого домена на сервер и настройте HTTPS-прокси на `127.0.0.1:3006`. Пример для Caddy с автоматическим получением сертификата:
 
