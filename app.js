@@ -23,9 +23,9 @@ export default function appSrc(express, bodyParser, createReadStream, crypto, ht
   app.get('/login/', sendLogin);
 
   app.get('/code/', (req, res, next) => {
-    const url = import.meta.url;
-    const offset = /^file:\/\/\/[A-Za-z]:\//.test(url) ? 8 : 7;
-    const source = createReadStream(decodeURIComponent(url.substring(offset)));
+    const path = import.meta.url.substring(7);
+    const localPath = /^\/[A-Za-z]:\//.test(path) ? path.substring(1) : path;
+    const source = createReadStream(decodeURIComponent(localPath));
     source.on('error', next);
     res.on('close', () => source.destroy());
     source.pipe(res.type('text/plain'));

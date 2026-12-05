@@ -43,7 +43,10 @@ test('HTTP contract', async (t) => {
     .toLowerCase().split(',').map((header) => header.trim()).includes('ngrok-skip-browser-warning'));
 
   assert.equal(await (await request('/other/', { method: 'DELETE' })).text(), 'mrrufrus');
-  assert.equal(await (await request('/code/')).text(), await readFile(new URL('../app.js', import.meta.url), 'utf8'));
+  const code = await request('/code/');
+  assert.equal(code.status, 200);
+  assert.match(code.headers.get('content-type'), /^text\/plain\b/);
+  assert.equal(await code.text(), await readFile(new URL('../app.js', import.meta.url), 'utf8'));
   assert.equal(await (await request('/sha1/hello/')).text(), 'aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d');
 
   const addr = 'http://example.com/data?q=1';
