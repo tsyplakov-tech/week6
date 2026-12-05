@@ -35,12 +35,14 @@ test('HTTP contract', async (t) => {
     headers: {
       Origin: 'https://node-server.ru',
       'Access-Control-Request-Method': 'GET',
-      'Access-Control-Request-Headers': 'ngrok-skip-browser-warning',
+      'Access-Control-Request-Headers': 'ngrok-skip-browser-warning,x-test',
     },
   });
   assert.ok(preflight.ok);
-  assert.ok(preflight.headers.get('access-control-allow-headers')
-    .toLowerCase().split(',').map((header) => header.trim()).includes('ngrok-skip-browser-warning'));
+  const allowedHeaders = preflight.headers.get('access-control-allow-headers')
+    .toLowerCase().split(',').map((header) => header.trim());
+  assert.ok(allowedHeaders.includes('ngrok-skip-browser-warning'));
+  assert.ok(allowedHeaders.includes('x-test'));
 
   assert.equal(await (await request('/other/', { method: 'DELETE' })).text(), 'mrrufrus');
   const code = await request('/code/');

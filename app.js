@@ -1,14 +1,15 @@
-export default function appSrc(express, bodyParser, createReadStream, crypto, http) {
+export default (express, bodyParser, createReadStream, crypto, http) => {
   const app = express();
   const login = 'mrrufrus';
+  const CORS = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET,POST,PUT,PATCH,OPTIONS,DELETE',
+    'Access-Control-Allow-Headers': 'x-test, Content-Type, Accept, Access-Control-Allow-Headers, ngrok-skip-browser-warning',
+  };
 
   app.enable('strict routing');
   app.use((req, res, next) => {
-    res.set({
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET,POST,PUT,PATCH,OPTIONS,DELETE',
-      'Access-Control-Allow-Headers': 'Content-Type, ngrok-skip-browser-warning',
-    });
+    res.set(CORS);
 
     if (!req.path.endsWith('/')) {
       const path = req.path.startsWith('//') ? '/.' + req.path : req.path;
@@ -68,4 +69,4 @@ export default function appSrc(express, bodyParser, createReadStream, crypto, ht
   });
 
   return app;
-}
+};
