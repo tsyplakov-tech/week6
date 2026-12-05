@@ -7,7 +7,7 @@ export default function appSrc(express, bodyParser, createReadStream, crypto, ht
     res.set({
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET,POST,PUT,PATCH,OPTIONS,DELETE',
-      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Allow-Headers': 'Content-Type, ngrok-skip-browser-warning',
     });
 
     if (!req.path.endsWith('/')) {

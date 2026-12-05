@@ -30,6 +30,18 @@ test('HTTP contract', async (t) => {
   };
 
   assert.equal(await (await request('/login/')).text(), 'mrrufrus');
+  const preflight = await request('/login/', {
+    method: 'OPTIONS',
+    headers: {
+      Origin: 'https://node-server.ru',
+      'Access-Control-Request-Method': 'GET',
+      'Access-Control-Request-Headers': 'ngrok-skip-browser-warning',
+    },
+  });
+  assert.ok(preflight.ok);
+  assert.ok(preflight.headers.get('access-control-allow-headers')
+    .toLowerCase().split(',').map((header) => header.trim()).includes('ngrok-skip-browser-warning'));
+
   assert.equal(await (await request('/other/', { method: 'DELETE' })).text(), 'mrrufrus');
   assert.equal(await (await request('/code/')).text(), await readFile(new URL('../app.js', import.meta.url), 'utf8'));
   assert.equal(await (await request('/sha1/hello/')).text(), 'aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d');
