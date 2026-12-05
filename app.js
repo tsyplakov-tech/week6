@@ -57,8 +57,9 @@ export default function appSrc(express, bodyParser, createReadStream, crypto, ht
     res.on('close', () => upstream.destroy());
   };
 
-  app.get('/req/', requestResource);
-  app.post('/req/', bodyParser.urlencoded({ extended: false }), bodyParser.json(), requestResource);
+  app.route('/req/')
+    .get(requestResource)
+    .post(bodyParser.urlencoded({ extended: false }), requestResource);
   app.all(/.*/, sendLogin);
 
   app.use((error, req, res, next) => {

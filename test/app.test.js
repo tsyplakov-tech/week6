@@ -56,10 +56,5 @@ test('HTTP contract', async (t) => {
   assert.equal(redirect.headers.get('location'), '/req/' + query);
   assert.equal(await (await request('/req/' + query)).text(), addr);
   assert.equal(await (await request('/req/', { method: 'POST', body: new URLSearchParams({ addr }) })).text(), addr);
-  assert.equal(await (await request('/req/', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ addr }),
-  })).text(), addr);
   assert.equal((await request('/req/')).status, 400);
 });

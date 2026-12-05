@@ -45,4 +45,4 @@ http.globalAgent.createConnection = (options, callback) => {
 };
 
 const app = appSrc(express, bodyParser, createReadStream, crypto, http);
-app.listen(process.env.PORT || 3000);
+app.listen(process.env.PORT);
